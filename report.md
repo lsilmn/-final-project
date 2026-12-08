@@ -148,6 +148,7 @@ carts[MAX_CARTS]
 
 確認 P01 至 P10 全部通過。
 
+```text
 PASS P01
 PASS P02
 PASS P03
@@ -160,13 +161,14 @@ PASS P09
 PASS P10
 
 Result: 10 of 10 tests passed.
+```
 
-Known issues: none.
+Known issues: None.
 
 ## 5. Problems and Fixes
 
 
-### Problem 1: double link list的實作
+### Problem 1: nested linked list的實作
 
 - **Problem:** 在設計商品與進貨批次的雙層 Linked List 時，對於兩層結構之間的指標關係不夠熟悉，尤其是在新增商品及進貨批次時，容易混淆不同指標的用途
 - **Cause:**  Product 與 Batch 分別具有自己的 next 指標，而 Product 還需要透過 head 和 tail 管理其進貨批次，因此必須同時維護兩層 Linked List 的連接關係，當時搞不懂導致前面的實作速度很慢
@@ -175,10 +177,10 @@ Known issues: none.
 ### Problem 2: FIFO的使用
 
 - **Problem:** 在實作 FIFO 庫存扣除時，不太理解用完後應如何移除節點，以及更新head和tail指標的時機。
-- **Cause:** 導致指向了不存在的記憶體史記憶體洩漏。
+- **Cause:** 導致指向了不存在的記憶體。
 - **Fix:** 在take_fifo() 中，先將 head 指向下一個批次，再使用 free原本的節點。若 head 變成 NULL，則同步將 tail 設為 NULL
 
-### Problem 3: Inefficient stock validation
+### Problem 3: 融合不同功能
 
 - **Problem:** 在整合結帳功能與促銷功能時，多次遇到錯誤。在加入新邏輯時，常常導致前面寫好的也出錯。
 - **Cause:** 花費多餘時間去除錯之前已經完成的程式碼
@@ -194,12 +196,12 @@ Known issues: none.
 | Overall amount | AI 協助理解題目要求、規劃開發順序、設計資料結構、撰寫部分程式碼。 |
 
 | # | What you used it for | What you adopted, changed or rejected | How you verified it |
-
-| 1 | 題目理解與開發規劃 | 依 README 的建議分六階段開發 
+| --- | --- | --- | --- |
+| 1 | 題目理解與開發規劃 | 依 README 的建議分六階段開發| 對照 Assignment 與 README。 |
 | 2 | 處理庫存及 Linked List | 使用 Product、Batch 的雙層串列。 | P02 通過。 |
 | 3 | 處理購物車與結帳 | 使用固定陣列、Product 指標及 FIFO。 | P03、P04、P10 通過。 |
 | 4 | 處理促銷問題 | 採用 Promotion 結構與整數四捨五入。 | P05 通過。 |
 | 5 | 處理贈品 | 採用 `choose_gift()`、`give_gifts()` 及 `take_fifo()`。 | P06 通過。 |
 | 6 | SAVE、LOAD | 拆分 `add_batch()`、`append_batch()` 以保留批次編號及順序。 | P01、P07、P08 通過。 |
 | 7 | 檢查程式碼是否有錯誤 | 依規定先檢查再修改資料。 | 通過10組公開測資 |
-| 8 | 最終審查及額外測試 | 新增 `has_stock()` 及檔案第一行讀取檢查。 | AI 執行 90 組額外測試及 sanitizer 檢查 |
+
