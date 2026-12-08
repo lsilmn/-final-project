@@ -6,7 +6,7 @@
 | --- | --- |
 | Name | 林書民 |
 | Student ID | 115550153 |
-| GitHub repo URL | 待填入實際網址 |
+| GitHub repo URL | https://github.com/lsilmn/-final-project |
 | Development environment | Windows, Visual Studio Code, GCC 16.1.0 (MSYS2, Rev5) |
 | Did you use AI? | Yes |
 
